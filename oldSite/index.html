@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Capstone</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <div class="container">
+      <article>
+        <header>
+          <h1>Capstone</h1>
+        </header>
+
+        <section class="simulation">
+          <h2>Conway's Game of Life</h2>
+          <canvas id="test" width="500" height="500"></canvas>
+          <div class="controls">
+            <button id="resetButton" class="btn btn-reset">Reset</button>
+            <button id="startButton" class="btn btn-start">Start</button>
+            <button id="stopButton" class="btn btn-stop">Stop</button>
+          </div>
+        </section>
+        <div class="code">
+            <pre><code><span class="token keyword">let</span> canvas = <span class="token keyword">new</span> <span class="token class-name">Canvas</span>(<span class="token builtin">document</span>.<span class="token function">getElementById</span>(<span class="token string">'testCanvas'</span>), <span class="token number">100</span>)<span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">conway</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> newPixels <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> canvas<span class="token punctuation">.</span>density<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> canvas<span class="token punctuation">.</span>density<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> neighboors <span class="token operator">=</span> canvas<span class="token punctuation">.</span><span class="token function">neighboors</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">let</span> state <span class="token operator">=</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>color<span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'black'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>neighboors <span class="token operator">&lt;</span> <span class="token number">2</span> <span class="token operator">||</span> neighboors <span class="token operator">&gt;</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'white'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>neighboors <span class="token operator">===</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> canvas<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        newPixels<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    canvas<span class="token punctuation">.</span>pixels <span class="token operator">=</span> newPixels<span class="token punctuation">;</span>
+    canvas<span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+        </div>
+
+        <section class="simulation">
+          <h2>Gaia</h2>
+          <canvas id="gaiaTest" width="500" height="500"></canvas>
+          <div class="controls">
+            <button id="gaiaResetButton" class="btn btn-reset">Reset</button>
+            <button id="gaiaStartButton" class="btn btn-start">Start</button>
+            <button id="gaiaStopButton" class="btn btn-stop">Stop</button>
+          </div>
+        </section>
+        <div class="code">
+          <pre><code><span class="token keyword">let</span> gaia <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Canvas</span><span class="token punctuation">(</span><span class="token builtin">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'gaiaTest'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">gaia</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> newPixels <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> gaia<span class="token punctuation">.</span>density<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> gaia<span class="token punctuation">.</span>density<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> neighboorsBlue <span class="token operator">=</span> gaia<span class="token punctuation">.</span><span class="token function">neighboors</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token string">'blue'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">let</span> neighboorsBrown <span class="token operator">=</span> gaia<span class="token punctuation">.</span><span class="token function">neighboors</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token string">'brown'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">let</span> state <span class="token operator">=</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>color<span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'blue'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'blue'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'brown'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>neighboorsBrown <span class="token operator">&gt;</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'green'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'brown'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'green'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>neighboorsBrown <span class="token operator">&gt;=</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'brown'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>neighboorsBlue <span class="token operator">&gt;=</span> <span class="token number">7</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'blue'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                    tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'green'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> gaia<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        newPixels<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    gaia<span class="token punctuation">.</span>pixels <span class="token operator">=</span> newPixels<span class="token punctuation">;</span>
+    gaia<span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+        </div>
+
+        <section class="simulation">
+          <h2>Brian's Brain</h2>
+          <canvas id="brainTest" width="500" height="500"></canvas>
+          <div class="controls">
+            <button id="brainResetButton" class="btn btn-reset">Reset</button>
+            <button id="brainStartButton" class="btn btn-start">Start</button>
+            <button id="brainStopButton" class="btn btn-stop">Stop</button>
+          </div>
+        </section>
+        <div class="code">
+          <pre><code><span class="token keyword">let</span> brain <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Canvas</span><span class="token punctuation">(</span><span class="token builtin">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'brainTest'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">briansBrain</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> newPixels <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> brain<span class="token punctuation">.</span>density<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> brain<span class="token punctuation">.</span>density<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> neighboors <span class="token operator">=</span> brain<span class="token punctuation">.</span><span class="token function">neighboors</span><span class="token punctuation">(</span>brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">let</span> state <span class="token operator">=</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>color<span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'black'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'gray'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'gray'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'white'</span> <span class="token operator">&amp;&amp;</span> neighboors <span class="token operator">===</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> brain<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        newPixels<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    brain<span class="token punctuation">.</span>pixels <span class="token operator">=</span> newPixels<span class="token punctuation">;</span>
+    brain<span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+        </div>
+
+        <section class="simulation">
+          <h2>Seeds</h2>
+          <canvas id="seedsTest" width="500" height="500"></canvas>
+          <div class="controls">
+            <button id="seedsResetButton" class="btn btn-reset">Reset</button>
+            <button id="seedsStartButton" class="btn btn-start">Start</button>
+            <button id="seedsStopButton" class="btn btn-stop">Stop</button>
+          </div>
+        </section>
+        <div class="code">
+          <pre><code><span class="token keyword">let</span> seeds <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Canvas</span><span class="token punctuation">(</span><span class="token builtin">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'seedsTest'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">seedsStep</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> newPixels <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> seeds<span class="token punctuation">.</span>density<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> seeds<span class="token punctuation">.</span>density<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> neighboors <span class="token operator">=</span> seeds<span class="token punctuation">.</span><span class="token function">neighboors</span><span class="token punctuation">(</span>seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">let</span> state <span class="token operator">=</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>color<span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>state <span class="token operator">===</span> <span class="token string">'white'</span> <span class="token operator">&amp;&amp;</span> neighboors <span class="token operator">===</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'black'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+                tmp<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Pixel</span><span class="token punctuation">(</span>seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>width<span class="token punctuation">,</span> seeds<span class="token punctuation">.</span>pixels<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>height<span class="token punctuation">,</span> <span class="token string">'white'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        newPixels<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    seeds<span class="token punctuation">.</span>pixels <span class="token operator">=</span> newPixels<span class="token punctuation">;</span>
+    seeds<span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+        </div>
+      </article>
+    </div>
+  </body>
+  <script type="module">
+class Pixel {
+    x;
+    y;
+    width;
+    height;
+    color;
+
+    constructor(x = 0, y = 0, width = 1, height = 1, color = 'black') {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.color = color;
+    }
+
+    draw(canvas, context = '2d') {
+        const cnvs = canvas;
+        const ctx = cnvs.getContext(context);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x, this.y, this.width, this.height);
+    }
+
+    clear(canvas, context = '2d') {
+        const cnvs = canvas;
+        const ctx = cnvs.getContext(context);
+        ctx.clearRect(this.x, this.y, this.width, this.height);
+    }
+}
+
+class Canvas {
+    canvas;
+    context;
+    pixels;
+    width;
+    height;
+    density;
+
+    constructor(canvas, density = 10, context = '2d') {
+        this.canvas = canvas;
+        this.context = context;
+        this.width = canvas.width;
+        this.height = canvas.height;
+        this.density = density;
+        this.pixels = [];
+        for (let i = 0; i < this.density; i++) {
+            let tmp = [];
+            for (let j = 0; j < this.density; j++) {
+                tmp.push(new Pixel(i * (this.height / this.density), j * (this.width / this.density), this.width / this.density, this.width / this.density));
+            }
+            this.pixels.push(tmp);
+        }
+    }
+
+    clear() {
+        for (let i = 0; i < this.density; i++) {
+            for (let j = 0; j < this.density; j++) {
+                this.pixels[i][j].clear(this.canvas);
+            }
+        }
+    }
+
+    draw() {
+        for (let i = 0; i < this.density; i++) {
+            for (let j = 0; j < this.density; j++) {
+                this.pixels[i][j].draw(this.canvas);
+            }
+        }
+    }
+
+    animate() {
+        this.clear();
+        this.draw();
+        frame = window.requestAnimationFrame(this.draw);
+    }
+
+    _north(pixel) {
+        return pixel.y !== 0;
+    }
+
+    _south(pixel) {
+        return pixel.y !== (this.height - (this.height / this.density));
+    }
+
+    _east(pixel) {
+        return pixel.x !== (this.width - (this.width / this.density));
+    }
+
+    _west(pixel) {
+        return pixel.x !== 0;
+    }
+
+    _northWest(pixel) {
+        return !(pixel.y === 0 || pixel.x === 0);
+    }
+
+    _northEast(pixel) {
+        return !(pixel.y === 0 || pixel.x === (this.width - (this.width / this.density)));
+    }
+
+    _southEast(pixel) {
+        return !(pixel.y === (this.width - (this.width / this.density)) || pixel.x === (this.width - (this.width / this.density)));
+    }
+
+    _southWest(pixel) {
+        return !(pixel.y === (this.width - (this.width / this.density)) || pixel.x === 0);
+    }
+
+    randomize(type = 'black and white') {
+        if (type === 'black and white') {
+            for (let i = 0; i < this.density; i++) {
+                for (let j = 0; j < this.density; j++) {
+                    this.pixels[i][j].color = Math.random() >= 0.5 ? 'black' : 'white';
+                }
+            }
+        } else if (type === 'rgb') {
+            for (let i = 0; i < this.density; i++) {
+                for (let j = 0; j < this.density; j++) {
+                    this.pixels[i][j].color = `rgb(${Math.random() * 255},${Math.random() * 255},${Math.random() * 255})`;
+                }
+            }
+        } else if (type === 'gaia') {
+            for (let i = 0; i < this.density; i++) {
+                for (let j = 0; j < this.density; j++) {
+                    let rand = Math.random();
+                    if (rand <= 0.33) {
+                        this.pixels[i][j].color = 'blue';
+                    } else if (rand >= 0.66) {
+                        this.pixels[i][j].color = 'brown';
+                    } else {
+                        this.pixels[i][j].color = 'green';
+                    }
+                }
+            }
+        } else if (type === 'brain') {
+            for (let i = 0; i < this.density; i++) {
+                for (let j = 0; j < this.density; j++) {
+                    let rand = Math.random();
+                    if (rand < 0.2) {
+                        this.pixels[i][j].color = 'black';
+                    } else if (rand < 0.35) {
+                        this.pixels[i][j].color = 'gray';
+                    } else {
+                        this.pixels[i][j].color = 'white';
+                    }
+                }
+            }
+        } else if (type === 'seeds') {
+            for (let i = 0; i < this.density; i++) {
+                for (let j = 0; j < this.density; j++) {
+                    this.pixels[i][j].color = Math.random() < 0.12 ? 'black' : 'white';
+                }
+            }
+        }
+    }
+
+    neighboors(pixel, color = 'black') {
+        let count = 0;
+
+        if (this._northWest(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) - 1][(pixel.y / (this.width / this.density)) - 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._north(pixel)) {
+            if (this.pixels[pixel.x / (this.width / this.density)][(pixel.y / (this.width / this.density)) - 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._northEast(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) + 1][(pixel.y / (this.width / this.density)) - 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._east(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) + 1][pixel.y / (this.width / this.density)].color === color) {
+                count++;
+            }
+        }
+
+        if (this._southEast(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) + 1][(pixel.y / (this.width / this.density)) + 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._south(pixel)) {
+            if (this.pixels[pixel.x / (this.width / this.density)][(pixel.y / (this.width / this.density)) + 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._southWest(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) - 1][(pixel.y / (this.width / this.density)) + 1].color === color) {
+                count++;
+            }
+        }
+
+        if (this._west(pixel)) {
+            if (this.pixels[(pixel.x / (this.width / this.density)) - 1][pixel.y / (this.width / this.density)].color === color) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
+
+// Implementation of Conway's game of life
+let test = new Canvas(document.getElementById('test'), 100);
+let frame;
+let intervalId;
+
+test.randomize();
+test.draw();
+
+function conway() {
+    let testPixels = [];
+
+    for (let i = 0; i < test.density; i++) {
+        let tmp = [];
+        for (let j = 0; j < test.density; j++) {
+            let neighboors = test.neighboors(test.pixels[i][j]);
+            let state = test.pixels[i][j].color;
+
+            if (state === 'black') {
+                if (neighboors < 2 || neighboors > 3) {
+                    tmp.push(new Pixel(test.pixels[i][j].x, test.pixels[i][j].y, test.pixels[i][j].width, test.pixels[i][j].height, 'white'));
+                } else {
+                    tmp.push(new Pixel(test.pixels[i][j].x, test.pixels[i][j].y, test.pixels[i][j].width, test.pixels[i][j].height, 'black'));
+                }
+            } else if (state === 'white') {
+                if (neighboors === 3) {
+                    tmp.push(new Pixel(test.pixels[i][j].x, test.pixels[i][j].y, test.pixels[i][j].width, test.pixels[i][j].height, 'black'));
+                } else {
+                    tmp.push(new Pixel(test.pixels[i][j].x, test.pixels[i][j].y, test.pixels[i][j].width, test.pixels[i][j].height, 'white'));
+                }
+            } else {
+                tmp.push(new Pixel(test.pixels[i][j].x, test.pixels[i][j].y, test.pixels[i][j].width, test.pixels[i][j].height, 'white'));
+            }
+        }
+        testPixels.push(tmp);
+    }
+
+    test.pixels = testPixels;
+    test.draw();
+}
+
+document.getElementById('resetButton').addEventListener('click', () => {
+    window.clearInterval(intervalId);
+    test.randomize();
+    test.draw();
+});
+
+document.getElementById('startButton').addEventListener('click', () => {
+    window.clearInterval(intervalId);
+    intervalId = window.setInterval(() => {
+        frame = window.requestAnimationFrame(conway);
+    }, 1);
+});
+
+document.getElementById('stopButton').addEventListener('click', () => {
+    window.clearInterval(intervalId);
+});
+
+// Gaia
+let gaiaTest = new Canvas(document.getElementById('gaiaTest'), 100);
+let gaiaFrame;
+let gaiaIntervalId;
+
+gaiaTest.randomize('gaia');
+gaiaTest.draw();
+
+function gaia() {
+    let testPixels = [];
+
+    for (let i = 0; i < gaiaTest.density; i++) {
+        let tmp = [];
+        for (let j = 0; j < gaiaTest.density; j++) {
+            let neighboorsBlue = gaiaTest.neighboors(gaiaTest.pixels[i][j], 'blue');
+            let neighboorsBrown = gaiaTest.neighboors(gaiaTest.pixels[i][j], 'brown');
+            let state = gaiaTest.pixels[i][j].color;
+
+            if (state === 'blue') {
+                tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'blue'));
+            } else if (state === 'brown') {
+                if (neighboorsBrown > 3) {
+                    tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'green'));
+                } else {
+                    tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'brown'));
+                }
+            } else if (state === 'green') {
+                if (neighboorsBrown >= 3) {
+                    tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'brown'));
+                } else if (neighboorsBlue >= 7) {
+                    tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'blue'));
+                } else {
+                    tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'green'));
+                }
+            } else {
+                tmp.push(new Pixel(gaiaTest.pixels[i][j].x, gaiaTest.pixels[i][j].y, gaiaTest.pixels[i][j].width, gaiaTest.pixels[i][j].height, 'white'));
+            }
+        }
+        testPixels.push(tmp);
+    }
+
+    gaiaTest.pixels = testPixels;
+    gaiaTest.draw();
+}
+
+document.getElementById('gaiaResetButton').addEventListener('click', () => {
+    window.clearInterval(gaiaIntervalId);
+    gaiaTest.randomize('gaia');
+    gaiaTest.draw();
+});
+document.getElementById('gaiaStartButton').addEventListener('click', () => {
+    window.clearInterval(gaiaIntervalId);
+    gaiaIntervalId = window.setInterval(() => {
+        gaiaFrame = window.requestAnimationFrame(gaia);
+    }, 1);
+});
+document.getElementById('gaiaStopButton').addEventListener('click', () => {
+    window.clearInterval(gaiaIntervalId);
+});
+
+// Brian's Brain
+let brainTest = new Canvas(document.getElementById('brainTest'), 100);
+let brainFrame;
+let brainIntervalId;
+
+brainTest.randomize('brain');
+brainTest.draw();
+
+function briansBrain() {
+    let testPixels = [];
+
+    for (let i = 0; i < brainTest.density; i++) {
+        let tmp = [];
+        for (let j = 0; j < brainTest.density; j++) {
+            let neighboors = brainTest.neighboors(brainTest.pixels[i][j], 'black');
+            let state = brainTest.pixels[i][j].color;
+
+            if (state === 'black') {
+                tmp.push(new Pixel(brainTest.pixels[i][j].x, brainTest.pixels[i][j].y, brainTest.pixels[i][j].width, brainTest.pixels[i][j].height, 'gray'));
+            } else if (state === 'gray') {
+                tmp.push(new Pixel(brainTest.pixels[i][j].x, brainTest.pixels[i][j].y, brainTest.pixels[i][j].width, brainTest.pixels[i][j].height, 'white'));
+            } else if (state === 'white' && neighboors === 2) {
+                tmp.push(new Pixel(brainTest.pixels[i][j].x, brainTest.pixels[i][j].y, brainTest.pixels[i][j].width, brainTest.pixels[i][j].height, 'black'));
+            } else {
+                tmp.push(new Pixel(brainTest.pixels[i][j].x, brainTest.pixels[i][j].y, brainTest.pixels[i][j].width, brainTest.pixels[i][j].height, 'white'));
+            }
+        }
+        testPixels.push(tmp);
+    }
+
+    brainTest.pixels = testPixels;
+    brainTest.draw();
+}
+
+document.getElementById('brainResetButton').addEventListener('click', () => {
+    window.clearInterval(brainIntervalId);
+    brainTest.randomize('brain');
+    brainTest.draw();
+});
+document.getElementById('brainStartButton').addEventListener('click', () => {
+    window.clearInterval(brainIntervalId);
+    brainIntervalId = window.setInterval(() => {
+        brainFrame = window.requestAnimationFrame(briansBrain);
+    }, 1);
+});
+document.getElementById('brainStopButton').addEventListener('click', () => {
+    window.clearInterval(brainIntervalId);
+});
+
+// Seeds
+let seedsTest = new Canvas(document.getElementById('seedsTest'), 100);
+let seedsFrame;
+let seedsIntervalId;
+
+seedsTest.randomize('seeds');
+seedsTest.draw();
+
+function seedsStep() {
+    let testPixels = [];
+
+    for (let i = 0; i < seedsTest.density; i++) {
+        let tmp = [];
+        for (let j = 0; j < seedsTest.density; j++) {
+            let neighboors = seedsTest.neighboors(seedsTest.pixels[i][j], 'black');
+            let state = seedsTest.pixels[i][j].color;
+
+            if (state === 'white' && neighboors === 2) {
+                tmp.push(new Pixel(seedsTest.pixels[i][j].x, seedsTest.pixels[i][j].y, seedsTest.pixels[i][j].width, seedsTest.pixels[i][j].height, 'black'));
+            } else {
+                tmp.push(new Pixel(seedsTest.pixels[i][j].x, seedsTest.pixels[i][j].y, seedsTest.pixels[i][j].width, seedsTest.pixels[i][j].height, 'white'));
+            }
+        }
+        testPixels.push(tmp);
+    }
+
+    seedsTest.pixels = testPixels;
+    seedsTest.draw();
+}
+
+document.getElementById('seedsResetButton').addEventListener('click', () => {
+    window.clearInterval(seedsIntervalId);
+    seedsTest.randomize('seeds');
+    seedsTest.draw();
+});
+document.getElementById('seedsStartButton').addEventListener('click', () => {
+    window.clearInterval(seedsIntervalId);
+    seedsIntervalId = window.setInterval(() => {
+        seedsFrame = window.requestAnimationFrame(seedsStep);
+    }, 1);
+});
+document.getElementById('seedsStopButton').addEventListener('click', () => {
+    window.clearInterval(seedsIntervalId);
+});
+  </script>
+</html>
